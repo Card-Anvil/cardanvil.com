@@ -13,6 +13,7 @@ import {
 } from "@chakra-ui/react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { DesktopFeatureGrid } from "@/components/DesktopFeatures";
 import {
 	GITHUB_REPO_URL,
 	githubReleasesUrl,
@@ -145,6 +146,16 @@ function Download() {
 					</Text>
 				</Stack>
 			</Box>
+
+			<Stack as="section" gap={4} mt={10}>
+				<Heading as="h2" size="2xl">
+					What the desktop app adds
+				</Heading>
+				<Text fontSize="md" color="fg.muted" m={0}>
+					It makes the same cards as the web app, and can also:
+				</Text>
+				<DesktopFeatureGrid />
+			</Stack>
 		</Container>
 	);
 }
