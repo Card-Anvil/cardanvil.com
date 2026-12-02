@@ -9,6 +9,7 @@ import {
 } from "@chakra-ui/react";
 import { createFileRoute, Link as RouterLink } from "@tanstack/react-router";
 import { APP_TITLE_FONT_FAMILY, APP_TITLE_FONT_WEIGHT } from "@/app-title-font";
+import { DesktopFeatureGrid } from "@/components/DesktopFeatures";
 import { WEB_APP_ORIGIN } from "@/site-config";
 
 export const Route = createFileRoute("/")({
@@ -64,8 +65,9 @@ function Home() {
 							control for building custom cards.
 						</Text>
 						<Text fontSize="md" color="fg.muted" m={0}>
-							Use the web app in your browser, or grab the desktop build for
-							Windows or macOS for offline card search and rendering.
+							Use the web app in your browser, or get the desktop app for
+							Windows or macOS for PDF printing, print-quality art, offline use,
+							and more.
 						</Text>
 						<Stack direction={{ base: "column", sm: "row" }} gap={3}>
 							<Button asChild colorPalette="cyan" size="lg">
@@ -100,7 +102,7 @@ function Home() {
 						],
 						[
 							"Web or desktop",
-							"Run in the browser at the link above, or install on Windows or macOS when you prefer.",
+							"Run in the browser at the link above, or install on Windows or macOS for everything below.",
 						],
 						[
 							"Custom cards, built right",
@@ -109,10 +111,6 @@ function Home() {
 						[
 							"Play in any language",
 							"Pick a card's language and Card Anvil finds valid printed text, or leaves blank fields for you to fill in.",
-						],
-						[
-							"Works offline (Desktop only)",
-							"A built-in local card database keeps search, printings, and random cards running even without a connection.",
 						],
 					].map(([title, desc]) => (
 						<Box
@@ -132,6 +130,25 @@ function Home() {
 						</Box>
 					))}
 				</SimpleGrid>
+
+				<Stack as="section" gap={4} pt={4}>
+					<Stack gap={2}>
+						<Heading as="h2" size="2xl">
+							More in the desktop app
+						</Heading>
+						<Text fontSize="md" color="fg.muted" m={0}>
+							Both make the same cards. The desktop app can also reach your
+							files, your other apps, and sites a browser won't let a web app
+							use, which adds:
+						</Text>
+					</Stack>
+					<DesktopFeatureGrid />
+					<Box>
+						<Button asChild colorPalette="cyan" size="lg">
+							<RouterLink to="/download">Download desktop app</RouterLink>
+						</Button>
+					</Box>
+				</Stack>
 			</Stack>
 		</Container>
 	);
