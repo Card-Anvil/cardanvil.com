@@ -42,10 +42,10 @@
     "jsdom": "^29.1.1",
     "lint-staged": "^17.5.1",
     "typescript": "^6.0.3",
-    "vite": "^8.0.16",
+    "vite": "^8.4.2",
     "vite-prerender-plugin": "^0.5.13",
     "vite-tsconfig-paths": "^6.1.1",
-    "vitest": "^4.1.8"
+    "vitest": "^4.1.11"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
