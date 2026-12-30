@@ -62,6 +62,27 @@ export function pickMacDmgAsset(
 	return pickAssetBySuffix(assets, `_${arch}.dmg`, namePrefix);
 }
 
+/** The Linux packages Tauri builds, for 64-bit Intel and AMD. */
+export type LinuxPackage = "appimage" | "deb" | "rpm";
+
+const LINUX_PACKAGE_SUFFIXES: Record<LinuxPackage, string> = {
+	appimage: "_amd64.AppImage",
+	deb: "_amd64.deb",
+	rpm: ".x86_64.rpm",
+};
+
+/**
+ * Tauri Linux bundles use `{productName}_{version}_amd64.AppImage`, `…_amd64.deb`, and
+ * `{productName}-{version}-1.x86_64.rpm`. Their `.sig` files end otherwise, so are never picked.
+ */
+export function pickLinuxAsset(
+	assets: GithubReleaseAsset[],
+	pkg: LinuxPackage,
+	namePrefix: string,
+): GithubReleaseAsset | null {
+	return pickAssetBySuffix(assets, LINUX_PACKAGE_SUFFIXES[pkg], namePrefix);
+}
+
 function pickAssetBySuffix(
 	assets: GithubReleaseAsset[],
 	suffix: string,
