@@ -149,6 +149,24 @@ function Home() {
 						</Button>
 					</Box>
 				</Stack>
+
+				<Stack as="section" gap={4} pt={4}>
+					<Stack gap={2}>
+						<Heading as="h2" size="2xl">
+							Make your own frames
+						</Heading>
+						<Text fontSize="md" color="fg.muted" m={0}>
+							Frame Studio is a desktop app for designing card frames, seeing
+							them in Card Anvil as you work, and sharing them in its Frame
+							Gallery.
+						</Text>
+					</Stack>
+					<Box>
+						<Button asChild variant="outline" size="lg">
+							<RouterLink to="/frame-studio">Get Frame Studio</RouterLink>
+						</Button>
+					</Box>
+				</Stack>
 			</Stack>
 		</Container>
 	);

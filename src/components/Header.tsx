@@ -12,7 +12,7 @@ import {
 import { Link as RouterLink } from "@tanstack/react-router";
 import { APP_TITLE_FONT_FAMILY, APP_TITLE_FONT_WEIGHT } from "@/app-title-font";
 import { CardAnvilLogoIcon } from "@/components/CardAnvilLogoIcon";
-import { WEB_APP_ORIGIN, FEEDBACK_ORIGIN } from "@/site-config";
+import { FEEDBACK_ORIGIN, WEB_APP_ORIGIN } from "@/site-config";
 
 const ChakraRouterLink = chakra(RouterLink);
 
@@ -103,6 +103,17 @@ export default function Header() {
 								}}
 							>
 								Download
+							</ChakraRouterLink>
+							<ChakraRouterLink
+								to="/frame-studio"
+								color="fg.muted"
+								textDecoration="none"
+								_hover={{ color: "fg" }}
+								activeProps={{
+									style: { color: "var(--chakra-colors-fg)", fontWeight: 700 },
+								}}
+							>
+								Frame Studio
 							</ChakraRouterLink>
 							<Link
 								href={FEEDBACK_ORIGIN}
