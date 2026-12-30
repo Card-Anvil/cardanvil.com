@@ -6,7 +6,7 @@
 
 import type { MacArch } from "@/utils/githubReleaseAssets";
 
-export type DesktopOs = "windows" | "macos";
+export type DesktopOs = "windows" | "macos" | "linux";
 
 /** The parts of `Navigator` we read. `userAgentData` is Chromium-only and not in the DOM lib. */
 export type NavigatorLike = {
@@ -25,6 +25,7 @@ export function detectDesktopOs(nav: NavigatorLike): DesktopOs | null {
 	if (platform) {
 		if (platform === "Windows") return "windows";
 		if (platform === "macOS") return "macos";
+		if (platform === "Linux") return "linux";
 		return null;
 	}
 
@@ -32,6 +33,8 @@ export function detectDesktopOs(nav: NavigatorLike): DesktopOs | null {
 	if (/Windows NT/.test(ua)) return "windows";
 	// iPadOS in desktop mode sends a Mac user agent; touch support gives it away.
 	if (/Macintosh/.test(ua) && (nav.maxTouchPoints ?? 0) <= 1) return "macos";
+	// Android and ChromeOS say Linux too, and run none of the downloads.
+	if (/Linux/.test(ua) && !/Android|CrOS/.test(ua)) return "linux";
 	return null;
 }
 

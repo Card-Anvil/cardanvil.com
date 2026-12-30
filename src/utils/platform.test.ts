@@ -9,6 +9,10 @@ const IPHONE_UA =
 	"Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
 const LINUX_UA =
 	"Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0";
+const ANDROID_UA =
+	"Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36";
+const CHROMEOS_UA =
+	"Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36";
 
 describe("detectDesktopOs", () => {
 	it("reads the user agent string", () => {
@@ -30,6 +34,12 @@ describe("detectDesktopOs", () => {
 				userAgent: MAC_SAFARI_UA,
 				userAgentData: { platform: "Linux" },
 			}),
+		).toBe("linux");
+		expect(
+			detectDesktopOs({
+				userAgent: WINDOWS_UA,
+				userAgentData: { platform: "Android" },
+			}),
 		).toBeNull();
 	});
 
@@ -43,8 +53,10 @@ describe("detectDesktopOs", () => {
 		).toBeNull();
 	});
 
-	it("returns null for other platforms", () => {
-		expect(detectDesktopOs({ userAgent: LINUX_UA })).toBeNull();
+	it("reads Linux, but not Android or ChromeOS, which say Linux too", () => {
+		expect(detectDesktopOs({ userAgent: LINUX_UA })).toBe("linux");
+		expect(detectDesktopOs({ userAgent: ANDROID_UA })).toBeNull();
+		expect(detectDesktopOs({ userAgent: CHROMEOS_UA })).toBeNull();
 	});
 });
 

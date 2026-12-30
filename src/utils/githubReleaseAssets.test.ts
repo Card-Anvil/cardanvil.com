@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
 	githubLatestReleaseApiUrl,
 	parseGitHubRepoFromUrl,
+	pickLinuxAsset,
 	pickMacDmgAsset,
 	pickWindowsNsisInstallerAsset,
 } from "./githubReleaseAssets";
@@ -110,3 +111,60 @@ const v3_1_0 = [
 	"Card.Anvil_x64.app.tar.gz.sig",
 	"latest.json",
 ];
+
+describe("Frame Studio's release", () => {
+	// As release-frame-studio.yml publishes them, signatures and all.
+	const assets = [
+		"Frame.Studio-0.6.0-1.x86_64.rpm",
+		"Frame.Studio-0.6.0-1.x86_64.rpm.sig",
+		"Frame.Studio_0.6.0_aarch64.app.tar.gz",
+		"Frame.Studio_0.6.0_aarch64.dmg",
+		"Frame.Studio_0.6.0_amd64.AppImage",
+		"Frame.Studio_0.6.0_amd64.AppImage.sig",
+		"Frame.Studio_0.6.0_amd64.deb",
+		"Frame.Studio_0.6.0_amd64.deb.sig",
+		"Frame.Studio_0.6.0_x64-setup.exe",
+		"Frame.Studio_0.6.0_x64-setup.exe.sig",
+		"Frame.Studio_0.6.0_x64.dmg",
+		"Frame.Studio_0.6.0_x64_en-US.msi",
+		"latest.json",
+	].map((name) => ({
+		name,
+		browser_download_url: `https://example.com/${name}`,
+	}));
+	const prefix = "Frame.Studio";
+
+	it("finds the Windows installer and each Mac's DMG", () => {
+		expect(pickWindowsNsisInstallerAsset(assets, prefix)?.name).toBe(
+			"Frame.Studio_0.6.0_x64-setup.exe",
+		);
+		expect(pickMacDmgAsset(assets, "aarch64", prefix)?.name).toBe(
+			"Frame.Studio_0.6.0_aarch64.dmg",
+		);
+		expect(pickMacDmgAsset(assets, "x64", prefix)?.name).toBe(
+			"Frame.Studio_0.6.0_x64.dmg",
+		);
+	});
+
+	it("finds each Linux package, never its signature", () => {
+		expect(pickLinuxAsset(assets, "appimage", prefix)?.name).toBe(
+			"Frame.Studio_0.6.0_amd64.AppImage",
+		);
+		expect(pickLinuxAsset(assets, "deb", prefix)?.name).toBe(
+			"Frame.Studio_0.6.0_amd64.deb",
+		);
+		expect(pickLinuxAsset(assets, "rpm", prefix)?.name).toBe(
+			"Frame.Studio-0.6.0-1.x86_64.rpm",
+		);
+	});
+
+	it("has no Linux package where none was published", () => {
+		expect(
+			pickLinuxAsset(
+				[{ name: "Card.Anvil_4.3.2_x64-setup.exe", browser_download_url: "" }],
+				"appimage",
+				"Card.Anvil_",
+			),
+		).toBeNull();
+	});
+});
