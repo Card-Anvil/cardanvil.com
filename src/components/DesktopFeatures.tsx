@@ -58,9 +58,22 @@ export const DESKTOP_FEATURES: readonly {
 
 /** The desktop app's features, as a grid of cards. */
 export function DesktopFeatureGrid() {
+	return <FeatureGrid features={DESKTOP_FEATURES} />;
+}
+
+/**
+ * Features, as a grid of cards: three across on a wide screen, or two where that leaves none on
+ * a row of its own.
+ */
+export function FeatureGrid({
+	features,
+}: {
+	features: readonly { title: string; description: string }[];
+}) {
+	const across = features.length % 3 !== 0 && features.length % 2 === 0 ? 2 : 3;
 	return (
-		<SimpleGrid columns={{ base: 1, sm: 2, lg: 3 }} gap={4}>
-			{DESKTOP_FEATURES.map(({ title, description }) => (
+		<SimpleGrid columns={{ base: 1, sm: 2, lg: across }} gap={4}>
+			{features.map(({ title, description }) => (
 				<Box
 					key={title}
 					p={5}
